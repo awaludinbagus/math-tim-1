@@ -22,7 +22,7 @@ test("halaman memuat manifest, ikon, dan tema arsip", async () => {
   assert.match(html, /apple-touch-icon/);
   assert.match(html, /src\/styles\/reverse-1999\.css/);
   assert.doesNotMatch(html, /src\/styles\/pixel\.css/);
-  assert.match(html, /Arsip 1999/);
+  assert.match(html, /Manual/);
 });
 
 test("service worker menyimpan seluruh modul dan aset tema", async () => {

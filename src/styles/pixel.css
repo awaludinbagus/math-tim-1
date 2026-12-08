@@ -113,8 +113,7 @@ h4,
 }
 
 .case-badge,
-.manual-link,
-.pixel-badge {
+.manual-link {
   min-height: 32px;
   border: 2px solid var(--ink);
   color: var(--ink);
@@ -126,31 +125,13 @@ h4,
   text-transform: uppercase;
 }
 
-.case-badge,
-.pixel-badge {
-  background: #c8ef70;
-}
-
-.manual-link:hover,
-.case-badge:hover,
-.pixel-badge:hover {
+.manual-link:hover  {
   color: var(--surface);
   background: var(--ink);
 }
 
-.page-kicker {
-  color: var(--green-dark);
-  font-weight: 900;
-  letter-spacing: 0.08em;
-}
 
-.page-kicker::before {
-  content: "[ ";
-}
 
-.page-kicker::after {
-  content: " ]";
-}
 
 .page-heading h1 {
   max-width: 780px;
