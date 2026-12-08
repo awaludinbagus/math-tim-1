@@ -107,8 +107,10 @@ Kasus 1: ax + b operator c
 Kasus 2: −(ax + b) operator c
 ```
 
-- Untuk `<` atau `≤`: `HP = HP₁ ∩ HP₂`.
-- Untuk `>` atau `≥`: `HP = HP₁ ∪ HP₂`.
+- Untuk `<` atau `≤`: `HP = HP1 irisan HP2`.
+- Untuk `>` atau `≥`: `HP = HP1 gabungan HP2`.
+
+Aplikasi menuliskan gabungan interval dengan kata **“atau”** agar simbol matematika tidak hilang pada font ponsel tertentu.
 
 ## 6. Kasus uji
 
@@ -119,11 +121,11 @@ Seluruh kasus berikut telah dijalankan pada aplikasi dan pengujian otomatis.
 | 1 | `3x − 2 ≥ 4` | `3x ≥ 6`, sehingga `x ≥ 2`; HP = `[2, ∞)` | `[2, ∞)` | Lulus |
 | 2 | `−2x + 4 > 0` | `−2x > −4`; tanda dibalik, `x < 2`; HP = `(−∞, 2)` | `(−∞, 2)` | Lulus |
 | 3 | `|x − 2| < 3` | `−3 < x − 2 < 3`; HP = `(−1, 5)` | `(-1, 5)` | Lulus |
-| 4 | `|2x + 1| ≥ 5` | `2x + 1 ≤ −5` atau `2x + 1 ≥ 5`; HP = `(−∞, −3] ∪ [2, ∞)` | `(−∞, -3] ∪ [2, ∞)` | Lulus |
+| 4 | `|2x + 1| ≥ 5` | `2x + 1 ≤ −5` atau `2x + 1 ≥ 5`; HP = `(−∞, −3] atau [2, ∞)` | `(−∞, -3] atau [2, ∞)` | Lulus |
 | 5 | `|x + 1| < −2` | Nilai mutlak tidak mungkin negatif; HP = `∅` | `∅` | Lulus |
 | 6 | `|x + 1| ≥ −2` | Nilai mutlak selalu ≥ 0 > −2; HP = `ℝ` | `ℝ` | Lulus |
 | 7 | `|x + 1| ≤ 0` | Hanya jika `x + 1 = 0`; HP = `{−1}` | `{-1}` | Lulus |
-| 8 | `|x + 1| > 0` | Semua x kecuali `x = −1`; HP = `(−∞, −1) ∪ (−1, ∞)` | `(−∞, -1) ∪ (-1, ∞)` | Lulus |
+| 8 | `|x + 1| > 0` | Semua x kecuali `x = −1`; HP = `(−∞, -1) atau (-1, ∞)` | `(−∞, -1) atau (-1, ∞)` | Lulus |
 | 9 | `0x + 2 < 1` | `2 < 1` salah untuk semua x; HP = `∅` | `∅` | Lulus |
 | 10 | `0x + 2 ≥ 2` | `2 ≥ 2` benar untuk semua x; HP = `ℝ` | `ℝ` | Lulus |
 

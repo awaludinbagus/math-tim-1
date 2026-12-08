@@ -20,11 +20,11 @@ const requiredCases = [
   ["linear", 3, -2, 4, "≥", "[2, ∞)"],
   ["linear", -2, 4, 0, ">", "(−∞, 2)"],
   ["absolute", 1, -2, 3, "<", "(-1, 5)"],
-  ["absolute", 2, 1, 5, "≥", "(−∞, -3] ∪ [2, ∞)"],
+  ["absolute", 2, 1, 5, "≥", "(−∞, -3] atau [2, ∞)"],
   ["absolute", 1, 1, -2, "<", "∅"],
   ["absolute", 1, 1, -2, "≥", "ℝ"],
   ["absolute", 1, 1, 0, "≤", "{-1}"],
-  ["absolute", 1, 1, 0, ">", "(−∞, -1) ∪ (-1, ∞)"],
+  ["absolute", 1, 1, 0, ">", "(−∞, -1) atau (-1, ∞)"],
   ["linear", 0, 2, 1, "<", "∅"],
   ["linear", 0, 2, 2, "≥", "ℝ"],
 ];
@@ -35,6 +35,15 @@ for (const [mode, a, b, c, operator, expected] of requiredCases) {
     assert.equal(formatSolutionSet(result.solution), expected);
   });
 }
+
+test("teks langkah aman untuk font mobile", () => {
+  const result = solve("absolute", 2, 1, 5, "≥");
+  const text = result.steps.flatMap((step) => step.lines).join(" ");
+  assert.match(text, /HP1/);
+  assert.match(text, /HP2/);
+  assert.match(text, /atau/);
+  assert.doesNotMatch(text, /[₁₂∩∪]/);
+});
 
 test("koefisien linear negatif membalik tanda pertidaksamaan", () => {
   const result = solve("linear", -3, 6, 0, "≥");

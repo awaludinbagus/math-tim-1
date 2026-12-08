@@ -130,7 +130,7 @@ Untuk `|ax + b| operator c`, selesaikan:
 - Kasus 1: `ax + b operator c`.
 - Kasus 2: `−(ax + b) operator c`.
 
-Gunakan **irisan** HP₁ ∩ HP₂ untuk `<` dan `≤`, serta **gabungan** HP₁ ∪ HP₂ untuk `>` dan `≥`. Cara ini juga otomatis menangani `c < 0`, `c = 0`, dan `a = 0`.
+Gunakan **irisan** HP1 dan HP2 untuk `<` dan `≤`, serta **gabungan** HP1 dan HP2 untuk `>` dan `≥`. Cara ini juga otomatis menangani `c < 0`, `c = 0`, dan `a = 0`. Pada tampilan aplikasi, gabungan interval ditulis dengan kata **“atau”** agar tetap terbaca di semua font ponsel.
 
 ## Deploy ke Vercel
 

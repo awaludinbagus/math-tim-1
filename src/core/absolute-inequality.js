@@ -46,9 +46,9 @@ export function solveAbsoluteInequality({ a, b, c, operator }) {
   steps.push({
     title: "Gabungkan hasil kedua kasus",
     lines: [
-      `Kasus 1: HP₁ = ${formatSolutionSet(caseOne.solution)}`,
-      `Kasus 2: HP₂ = ${formatSolutionSet(caseTwo.solution)}`,
-      `${lessCase ? "Irisan" : "Gabungan"} HP₁ dan HP₂ menghasilkan HP = ${formatSolutionSet(solution)}.`,
+      `Kasus 1: HP1 = ${formatSolutionSet(caseOne.solution)}`,
+      `Kasus 2: HP2 = ${formatSolutionSet(caseTwo.solution)}`,
+      `${lessCase ? "Irisan" : "Gabungan"} HP1 dan HP2 menghasilkan HP = ${formatSolutionSet(solution)}.`,
     ],
     note: lessCase
       ? "Nilai x harus memenuhi kedua kasus sekaligus."

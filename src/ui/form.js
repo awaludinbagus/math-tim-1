@@ -47,9 +47,9 @@ function updateConceptFormula() {
 
   if (mode === "absolute") {
     const lessCase = operator === "<" || operator === "≤";
-    formula.textContent = `HP = HP₁ ${lessCase ? "∩" : "∪"} HP₂`;
+    formula.textContent = `HP = HP1 ${lessCase ? "irisan" : "gabungan"} HP2`;
   } else {
-    formula.textContent = "ax ⋈ c − b";
+    formula.textContent = "ax operator c − b";
   }
 }
 

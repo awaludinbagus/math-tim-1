@@ -5,7 +5,7 @@ export function formatSolutionSet(set) {
   if (isEmpty(set)) return "∅";
   if (isReal(set)) return "ℝ";
 
-  return set.intervals.map(formatInterval).join(" ∪ ");
+  return set.intervals.map(formatInterval).join(" atau ");
 }
 
 export function solutionDescription(set) {
