@@ -15,7 +15,7 @@ Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibu
 - Penanganan kasus khusus: `a = 0`, `c < 0`, `c = 0`, himpunan kosong, seluruh real, dan solusi satu titik.
 - Input desimal dengan koma atau titik, serta pecahan seperti `1/2`.
 - Validasi input dengan pesan berbahasa Indonesia.
-- Dashboard responsif dengan sidebar, kartu ringkasan, pencarian contoh, dan navigasi mobile.
+- Tampilan sederhana dan responsif dengan fokus pada input, hasil, dan langkah penyelesaian.
 
 ## Menjalankan aplikasi
 

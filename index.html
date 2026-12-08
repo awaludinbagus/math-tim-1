@@ -7,226 +7,121 @@
       name="description"
       content="Aplikasi interaktif penyelesaian pertidaksamaan linear dan nilai mutlak lengkap dengan langkah, HP, grafik, dan garis bilangan."
     />
-    <meta name="theme-color" content="#171914" />
-    <title>Takarir — Dashboard Pertidaksamaan</title>
+    <meta name="theme-color" content="#ffffff" />
+    <title>Takarir — Pertidaksamaan Linear & Nilai Mutlak</title>
     <link rel="stylesheet" href="src/styles/main.css" />
   </head>
   <body>
-    <div class="dashboard-app">
-      <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
-        <a class="brand" href="#dashboard" aria-label="Takarir, dashboard">
+    <div class="app-shell">
+      <header class="site-header">
+        <a class="brand" href="#" aria-label="Takarir, beranda">
           <span class="brand-mark" aria-hidden="true">|x|</span>
           <span class="brand-copy">
-            <strong>takarir</strong>
-            <small>math workspace</small>
+            <strong>Takarir</strong>
+            <small>Matematika Dasar</small>
           </span>
         </a>
-
-        <div class="workspace-switcher">
-          <span class="workspace-icon" aria-hidden="true">∑</span>
-          <div>
-            <strong>Matematika Dasar</strong>
-            <small>RL118 · Kasus B</small>
-          </div>
-          <span class="workspace-chevron" aria-hidden="true">⌄</span>
+        <div class="header-actions">
+          <span class="case-badge">Kasus B</span>
+          <a class="manual-link" href="MANUAL.md" target="_blank" rel="noreferrer">Manual <span aria-hidden="true">↗</span></a>
         </div>
+      </header>
 
-        <nav class="side-nav">
-          <span class="nav-label">Workspace</span>
-          <a class="nav-link is-active" href="#dashboard">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg>
-            <span>Dashboard</span>
-            <span class="nav-count">3</span>
-          </a>
-          <a class="nav-link" href="#input-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
-            <span>Input soal</span>
-          </a>
-          <a class="nav-link" href="#hasil">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16"></path><path d="m7 15 4-5 3 3 5-7"></path></svg>
-            <span>Hasil</span>
-          </a>
-          <a class="nav-link" href="#langkah">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg>
-            <span>Langkah</span>
-          </a>
-          <a class="nav-link" href="#panduan">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"></path><path d="M4 5.5v16M8 7h8M8 11h6"></path></svg>
-            <span>Panduan</span>
-          </a>
-        </nav>
-
-        <div class="sidebar-spacer"></div>
-
-        <section class="sidebar-promo">
-          <span class="promo-orbit" aria-hidden="true">✦</span>
-          <span class="promo-kicker">Tip belajar</span>
-          <h3>Pahami dua kasus, kuasai nilai mutlak.</h3>
-          <p>Gunakan contoh cepat untuk melihat pola irisan dan gabungan.</p>
-          <a href="#panduan">Buka panduan <span aria-hidden="true">↗</span></a>
+      <main>
+        <section class="page-heading">
+          <span class="page-kicker">RL118 · Sistem bilangan real</span>
+          <h1>Penyelesaian pertidaksamaan.</h1>
+          <p>Masukkan pertidaksamaan linear atau nilai mutlak, lalu lihat HP, grafik, garis bilangan, dan langkah penyelesaiannya.</p>
         </section>
 
-        <div class="sidebar-profile">
-          <span class="avatar">M</span>
-          <div>
-            <strong>Mahasiswa</strong>
-            <small>Matematika Dasar</small>
-          </div>
-          <span class="online-dot" aria-label="Aktif"></span>
-        </div>
-      </aside>
-
-      <button class="sidebar-overlay" id="sidebar-overlay" type="button" aria-label="Tutup navigasi" hidden></button>
-
-      <div class="main-shell">
-        <header class="topbar">
-          <button class="menu-button" id="menu-button" type="button" aria-label="Buka navigasi" aria-controls="sidebar" aria-expanded="false">
-            <span></span><span></span><span></span>
-          </button>
-
-          <div class="breadcrumb">
-            <span>Workspace</span>
-            <span aria-hidden="true">/</span>
-            <strong>Pertidaksamaan</strong>
-          </div>
-
-          <div class="topbar-actions">
-            <label class="search-box">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-              <input id="example-search" type="search" placeholder="Cari contoh..." autocomplete="off" aria-label="Cari contoh cepat" />
-              <kbd>⌕</kbd>
-            </label>
-            <span class="date-chip">8 Des 2026</span>
-            <span class="topbar-avatar" aria-hidden="true">M</span>
-          </div>
-        </header>
-
-        <main>
-          <section class="page-heading" id="dashboard">
-            <div>
-              <span class="page-kicker"><span></span> Kasus B · Sistem bilangan real</span>
-              <h1>Ringkasan <em>pertidaksamaan.</em></h1>
-              <p>Masukkan soal, amati hasil eksak, dan pahami setiap langkah dalam satu dashboard.</p>
-            </div>
-            <div class="heading-actions">
-              <span class="heading-badge"><span></span> Siap digunakan</span>
-              <a class="outline-button" href="MANUAL.md" target="_blank" rel="noreferrer">Buka manual <span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
-
-          <div class="dashboard-grid">
-            <aside class="control-column" aria-label="Panel input">
-              <section class="panel input-panel" id="input-panel">
-                <header class="panel-header">
-                  <div class="panel-title">
-                    <span class="panel-icon" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path><circle cx="16" cy="7" r="2"></circle><circle cx="8" cy="17" r="2"></circle></svg>
-                    </span>
-                    <div>
-                      <span class="panel-step">Input soal</span>
-                      <h2>Bentuk pertidaksamaan</h2>
-                    </div>
-                  </div>
-                  <p>Ubah koefisien dan tanda, lalu lihat hasilnya diperbarui.</p>
-                </header>
-
-                <form id="inequality-form" novalidate>
-                  <div class="mode-switch" role="tablist" aria-label="Jenis pertidaksamaan">
-                    <button class="mode-button is-active" type="button" role="tab" aria-selected="true" data-mode="linear">
-                      <span class="mode-symbol" aria-hidden="true">ax + b</span>
-                      Linear
-                    </button>
-                    <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="absolute">
-                      <span class="mode-symbol" aria-hidden="true">|ax + b|</span>
-                      Nilai mutlak
-                    </button>
-                  </div>
-
-                  <div class="expression-preview" id="expression-preview" aria-live="polite">
-                    <span class="preview-label">Bentuk soal</span>
-                    <strong>|2x + 1| ≥ 5</strong>
-                  </div>
-
-                  <div class="field-grid">
-                    <label class="field">
-                      <span>Koefisien <strong>a</strong></span>
-                      <input class="input-field" id="input-a" name="a" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 2" aria-describedby="input-help" />
-                    </label>
-                    <label class="field">
-                      <span>Konstanta <strong>b</strong></span>
-                      <input class="input-field" id="input-b" name="b" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 1" aria-describedby="input-help" />
-                    </label>
-                    <label class="field">
-                      <span>Nilai <strong>c</strong></span>
-                      <input class="input-field" id="input-c" name="c" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5" aria-describedby="input-help" />
-                    </label>
-                    <label class="field">
-                      <span>Tanda</span>
-                      <select class="input-field" id="input-operator" name="operator">
-                        <option value="<">&lt; · kurang dari</option>
-                        <option value="≤">≤ · kurang dari / sama dengan</option>
-                        <option value=">">&gt; · lebih dari</option>
-                        <option value="≥">≥ · lebih dari / sama dengan</option>
-                      </select>
-                    </label>
-                  </div>
-
-                  <p class="input-help" id="input-help">Menerima bilangan bulat, desimal <strong>1,5</strong>, atau pecahan <strong>1/2</strong>.</p>
-                  <div class="form-error" id="form-error" role="alert" hidden></div>
-
-                  <div class="form-actions">
-                    <button class="primary-button" type="submit"><span>Selesaikan sekarang</span><span aria-hidden="true">→</span></button>
-                    <button class="ghost-button" id="reset-button" type="button">Reset</button>
-                  </div>
-                </form>
-              </section>
-
-              <section class="panel concept-panel" id="panduan">
-                <div class="concept-topline">
-                  <span class="concept-icon" aria-hidden="true">✦</span>
-                  <span class="panel-step">Konsep kunci</span>
-                </div>
-                <h3 id="concept-title">Aturan dua kasus nilai mutlak</h3>
-                <p id="concept-body">Untuk <strong>&lt;</strong> atau <strong>≤</strong>, hasil dua kasus diiriskan. Untuk <strong>&gt;</strong> atau <strong>≥</strong>, hasilnya digabungkan.</p>
-                <div class="concept-formula" id="concept-formula">HP = HP₁ ∩ HP₂</div>
-              </section>
-
-              <section class="panel examples-panel">
-                <header class="examples-header">
-                  <div class="panel-title">
-                    <span class="panel-icon lavender" aria-hidden="true">
-                      <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><path d="m5.6 5.6 2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"></path><circle cx="12" cy="12" r="4"></circle></svg>
-                    </span>
-                    <div>
-                      <span class="panel-step">Eksplorasi</span>
-                      <h2>Contoh cepat</h2>
-                    </div>
-                  </div>
-                  <p>Pilih kasus dari materi untuk mencoba berbagai kondisi.</p>
-                </header>
-                <div class="example-list" id="example-list"></div>
-                <p class="example-empty" id="example-empty" hidden>Contoh tidak ditemukan.</p>
-              </section>
-            </aside>
-
-            <section class="result-column" id="hasil" aria-label="Hasil penyelesaian">
-              <header class="results-heading">
-                <div>
-                  <span class="panel-step">Output</span>
-                  <h2 id="result-heading">Hasil penyelesaian</h2>
-                </div>
-                <span class="live-badge"><span></span> Perhitungan langsung</span>
+        <div class="workspace">
+          <aside class="control-column" aria-label="Panel input">
+            <section class="panel input-panel" id="input-panel">
+              <header class="panel-header">
+                <h2>Bentuk pertidaksamaan</h2>
+                <p>Ubah koefisien dan tanda sesuai soal.</p>
               </header>
-              <div id="result-content" aria-live="polite"></div>
-            </section>
-          </div>
-        </main>
 
-        <footer class="footer">
-          <div><span class="footer-brand">takarir</span><span>Kasus B · Pertidaksamaan dan nilai mutlak</span></div>
-          <p>JavaScript murni · Pecahan eksak · Dapat dijalankan offline</p>
-        </footer>
-      </div>
+              <form id="inequality-form" novalidate>
+                <div class="mode-switch" role="tablist" aria-label="Jenis pertidaksamaan">
+                  <button class="mode-button is-active" type="button" role="tab" aria-selected="true" data-mode="linear">
+                    <span class="mode-symbol" aria-hidden="true">ax + b</span>
+                    Linear
+                  </button>
+                  <button class="mode-button" type="button" role="tab" aria-selected="false" data-mode="absolute">
+                    <span class="mode-symbol" aria-hidden="true">|ax + b|</span>
+                    Nilai mutlak
+                  </button>
+                </div>
+
+                <div class="expression-preview" id="expression-preview" aria-live="polite">
+                  <span class="preview-label">Bentuk soal</span>
+                  <strong>|2x + 1| ≥ 5</strong>
+                </div>
+
+                <div class="field-grid">
+                  <label class="field">
+                    <span>Koefisien <strong>a</strong></span>
+                    <input class="input-field" id="input-a" name="a" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 2" aria-describedby="input-help" />
+                  </label>
+                  <label class="field">
+                    <span>Konstanta <strong>b</strong></span>
+                    <input class="input-field" id="input-b" name="b" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 1" aria-describedby="input-help" />
+                  </label>
+                  <label class="field">
+                    <span>Nilai <strong>c</strong></span>
+                    <input class="input-field" id="input-c" name="c" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5" aria-describedby="input-help" />
+                  </label>
+                  <label class="field">
+                    <span>Tanda</span>
+                    <select class="input-field" id="input-operator" name="operator">
+                      <option value="<">&lt; · kurang dari</option>
+                      <option value="≤">≤ · kurang dari / sama dengan</option>
+                      <option value=">">&gt; · lebih dari</option>
+                      <option value="≥">≥ · lebih dari / sama dengan</option>
+                    </select>
+                  </label>
+                </div>
+
+                <p class="input-help" id="input-help">Menerima bilangan bulat, desimal <strong>1,5</strong>, atau pecahan <strong>1/2</strong>.</p>
+                <div class="form-error" id="form-error" role="alert" hidden></div>
+
+                <div class="form-actions">
+                  <button class="primary-button" type="submit"><span>Selesaikan</span><span aria-hidden="true">→</span></button>
+                  <button class="ghost-button" id="reset-button" type="button">Atur ulang</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel concept-panel" id="panduan">
+              <h3 id="concept-title">Aturan dua kasus nilai mutlak</h3>
+              <p id="concept-body">Untuk <strong>&lt;</strong> atau <strong>≤</strong>, hasil dua kasus diiriskan. Untuk <strong>&gt;</strong> atau <strong>≥</strong>, hasilnya digabungkan.</p>
+              <div class="concept-formula" id="concept-formula">HP = HP₁ ∩ HP₂</div>
+            </section>
+
+            <section class="panel examples-panel">
+              <header class="examples-header">
+                <h2>Contoh cepat</h2>
+                <p>Coba salah satu kasus berikut.</p>
+              </header>
+              <div class="example-list" id="example-list"></div>
+            </section>
+          </aside>
+
+          <section class="result-column" id="hasil" aria-label="Hasil penyelesaian">
+            <header class="results-heading">
+              <h2 id="result-heading">Hasil penyelesaian</h2>
+              <span class="result-label">HP · Grafik · Garis bilangan</span>
+            </header>
+            <div id="result-content" aria-live="polite"></div>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <span>Takarir · Kasus B</span>
+        <span>JavaScript murni · Pecahan eksak · Dapat dijalankan offline</span>
+      </footer>
     </div>
 
     <script type="module" src="src/main.js"></script>
