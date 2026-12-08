@@ -36,7 +36,7 @@ test("dua interval terbuka yang bersinggungan tidak digabung", () => {
   const right = createSet([makeInterval(0, null, false, false)]);
   const result = unionSets(left, right);
   assert.equal(result.intervals.length, 2);
-  assert.equal(formatSolutionSet(result), "(−∞, 0) ∪ (0, ∞)");
+  assert.equal(formatSolutionSet(result), "(−∞, 0) atau (0, ∞)");
 });
 
 test("irisan dua kasus menghasilkan interval terbatas", () => {
