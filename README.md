@@ -15,7 +15,8 @@ Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibu
 - Penanganan kasus khusus: `a = 0`, `c < 0`, `c = 0`, himpunan kosong, seluruh real, dan solusi satu titik.
 - Input desimal dengan koma atau titik, serta pecahan seperti `1/2`.
 - Validasi input dengan pesan berbahasa Indonesia.
-- Tampilan pixel-art responsif dengan font monospace, garis tegas, dan bayangan offset.
+- Tampilan responsif dengan tema arsip editorial gelap terinspirasi estetika *Reverse:1999*.
+- Dukungan PWA: dapat dipasang di home screen dan digunakan offline setelah pertama kali dibuka melalui HTTPS.
 
 ## Menjalankan aplikasi
 
@@ -41,6 +42,22 @@ Lalu buka <http://localhost:4173>.
 
 > Jangan membuka `index.html` langsung melalui `file://`. Browser membatasi pemuatan ES Modules dari protokol file; gunakan server lokal seperti perintah di atas.
 
+### Membuka aplikasi dari HP lewat Wi-Fi
+
+1. Jalankan `npm start` di komputer.
+2. Catat alamat `http://192.168.x.x:4173` yang dicetak pada terminal.
+3. Hubungkan HP dan komputer ke Wi-Fi yang sama.
+4. Buka alamat tersebut di browser HP.
+
+Aplikasi tetap dapat digunakan melalui alamat LAN HTTP. Namun, service worker dan instalasi PWA memerlukan HTTPS atau `localhost`. Untuk fitur offline dan **Add to Home Screen**, gunakan deployment Vercel yang sudah HTTPS.
+
+### Memasang aplikasi di HP
+
+1. Deploy proyek ke Vercel.
+2. Buka URL HTTPS menggunakan Chrome atau Safari di HP.
+3. Pilih **Tambahkan ke Layar Utama** / **Add to Home Screen**.
+4. Setelah pertama kali dibuka, aset aplikasi akan disimpan dan dapat dibuka kembali secara offline.
+
 ### Menjalankan pengujian
 
 ```bash
@@ -54,10 +71,16 @@ Pengujian mencakup pecahan eksak, interval, seluruh kasus uji wajib, kasus khusu
 ```text
 .
 ├── index.html                 # Kerangka halaman
-├── package.json               # Perintah start dan test
-├── server.js                  # Server statis lokal tanpa dependensi
+├── manifest.webmanifest       # Metadata PWA
+├── sw.js                      # Cache dan dukungan offline
+├── package.json               # Perintah start, test, dan ikon
+├── server.js                  # Server lokal + informasi alamat LAN
+├── scripts/
+│   └── generate-icons.mjs     # Generator ikon PNG tanpa dependensi
 ├── src/
 │   ├── main.js                # Inisialisasi dan penghubung event
+│   ├── pwa.js                 # Registrasi service worker
+│   ├── assets/                # Ikon dan tekstur grain
 │   ├── core/                  # Logika matematika murni
 │   │   ├── fraction.js        # Aritmetika pecahan eksak BigInt
 │   │   ├── parser.js          # Validasi dan parsing input
@@ -82,7 +105,8 @@ Pengujian mencakup pecahan eksak, interval, seluruh kasus uji wajib, kasus khusu
 │   │   └── dom.js
 │   └── styles/
 │       ├── main.css           # Tampilan dasar aplikasi
-│       └── pixel.css          # Lapisan tema pixel-art
+│       ├── pixel.css          # Tema pixel alternatif
+│       └── reverse-1999.css   # Tema arsip editorial aktif
 └── tests/                     # Pengujian otomatis Node.js
 ```
 

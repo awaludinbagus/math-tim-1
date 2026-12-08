@@ -36,6 +36,12 @@ python3 -m http.server 4173
 
 lalu buka alamat yang sama.
 
+### Menggunakan di HP
+
+- Pastikan HP dan komputer terhubung ke Wi-Fi yang sama.
+- Jalankan `npm start`, lalu buka alamat LAN yang tercetak, misalnya `http://192.168.1.10:4173`.
+- Untuk memasang aplikasi ke home screen dan membukanya offline, gunakan URL HTTPS dari Vercel. Service worker tidak aktif pada alamat LAN HTTP biasa.
+
 ## 3. Cara menggunakan
 
 1. Pilih jenis pertidaksamaan:

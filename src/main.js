@@ -1,4 +1,5 @@
 import { solveInequality } from "./core/solver.js";
+import { registerServiceWorker } from "./pwa.js";
 import { renderResults } from "./views/results.js";
 import { EXAMPLES } from "./ui/examples.js";
 import {
@@ -62,3 +63,4 @@ renderExampleButtons(EXAMPLES, (example) => {
 const initialExample = EXAMPLES[3];
 setFormValues(initialExample);
 runSolver();
+registerServiceWorker();
