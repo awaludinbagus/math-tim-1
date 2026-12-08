@@ -15,7 +15,7 @@ Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibu
 - Penanganan kasus khusus: `a = 0`, `c < 0`, `c = 0`, himpunan kosong, seluruh real, dan solusi satu titik.
 - Input desimal dengan koma atau titik, serta pecahan seperti `1/2`.
 - Validasi input dengan pesan berbahasa Indonesia.
-- Tampilan sederhana dan responsif dengan fokus pada input, hasil, dan langkah penyelesaian.
+- Tampilan pixel-art responsif dengan font monospace, garis tegas, dan bayangan offset.
 
 ## Menjalankan aplikasi
 
@@ -81,7 +81,8 @@ Pengujian mencakup pecahan eksak, interval, seluruh kasus uji wajib, kasus khusu
 │   │   ├── examples.js
 │   │   └── dom.js
 │   └── styles/
-│       └── main.css           # Seluruh tampilan aplikasi
+│       ├── main.css           # Tampilan dasar aplikasi
+│       └── pixel.css          # Lapisan tema pixel-art
 └── tests/                     # Pengujian otomatis Node.js
 ```
 
