@@ -1,4 +1,5 @@
 import http from "node:http";
+import os from "node:os";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,7 @@ const mimeTypes = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".jpg": "image/jpeg",
@@ -56,4 +58,22 @@ const server = http.createServer(async (request, response) => {
 
 server.listen(port, host, () => {
   console.log(`Takarir berjalan di http://localhost:${port}`);
+
+  const networkAddresses = getNetworkAddresses(port);
+  if (networkAddresses.length > 0) {
+    console.log("Buka dari HP pada Wi-Fi yang sama:");
+    for (const address of networkAddresses) console.log(`  ${address}`);
+  }
 });
+
+function getNetworkAddresses(portNumber) {
+  const addresses = [];
+  for (const interfaces of Object.values(os.networkInterfaces())) {
+    for (const info of interfaces ?? []) {
+      if (info.family === "IPv4" && !info.internal) {
+        addresses.push(`http://${info.address}:${portNumber}`);
+      }
+    }
+  }
+  return addresses;
+}
