@@ -36,10 +36,26 @@ export function setMode(mode) {
   document.getElementById("concept-body").innerHTML = absolute
     ? "Untuk <strong>&lt;</strong> atau <strong>≤</strong>, hasil dua kasus diiriskan. Untuk <strong>&gt;</strong> atau <strong>≥</strong>, hasilnya digabungkan."
     : "Kedua ruas dapat ditambah atau dikurangi bilangan yang sama. Saat dibagi <strong>a</strong>, tanda dibalik jika <strong>a &lt; 0</strong>.";
+  updateConceptFormula();
+}
+
+function updateConceptFormula() {
+  const mode = document.querySelector('.mode-button[aria-selected="true"]')?.dataset.mode ?? "linear";
+  const operator = document.getElementById("input-operator").value;
+  const formula = document.getElementById("concept-formula");
+  if (!formula) return;
+
+  if (mode === "absolute") {
+    const lessCase = operator === "<" || operator === "≤";
+    formula.textContent = `HP = HP₁ ${lessCase ? "∩" : "∪"} HP₂`;
+  } else {
+    formula.textContent = "ax ⋈ c − b";
+  }
 }
 
 export function updatePreview() {
   const preview = document.getElementById("expression-preview");
+  updateConceptFormula();
   try {
     const input = parseInequalityInput(getFormValues());
     preview.classList.remove("is-invalid");
@@ -89,10 +105,30 @@ export function renderExampleButtons(examples, onSelect) {
     )
     .join("");
 
-  container.querySelectorAll("[data-example-index]").forEach((button) => {
+  const buttons = [...container.querySelectorAll("[data-example-index]")];
+  buttons.forEach((button) => {
     button.addEventListener("click", () => {
       const example = examples[Number(button.dataset.exampleIndex)];
       onSelect(example);
     });
+  });
+
+  const searchInput = document.getElementById("example-search");
+  const emptyState = document.getElementById("example-empty");
+  if (!searchInput) return;
+
+  searchInput.addEventListener("input", () => {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    buttons.forEach((button, index) => {
+      const example = examples[index];
+      const searchable = `${example.expression} ${example.label}`.toLowerCase();
+      const visible = !query || searchable.includes(query);
+      button.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+
+    if (emptyState) emptyState.hidden = visibleCount !== 0;
   });
 }

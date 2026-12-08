@@ -15,7 +15,7 @@ Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibu
 - Penanganan kasus khusus: `a = 0`, `c < 0`, `c = 0`, himpunan kosong, seluruh real, dan solusi satu titik.
 - Input desimal dengan koma atau titik, serta pecahan seperti `1/2`.
 - Validasi input dengan pesan berbahasa Indonesia.
-- Tampilan responsif untuk laptop dan ponsel.
+- Dashboard responsif dengan sidebar, kartu ringkasan, pencarian contoh, dan navigasi mobile.
 
 ## Menjalankan aplikasi
 
@@ -106,6 +106,19 @@ Untuk `|ax + b| operator c`, selesaikan:
 - Kasus 2: `−(ax + b) operator c`.
 
 Gunakan **irisan** HP₁ ∩ HP₂ untuk `<` dan `≤`, serta **gabungan** HP₁ ∪ HP₂ untuk `>` dan `≥`. Cara ini juga otomatis menangani `c < 0`, `c = 0`, dan `a = 0`.
+
+## Deploy ke Vercel
+
+Konfigurasi `vercel.json` sudah disertakan. Vercel akan menyalin `index.html` dan folder `src/` ke direktori output `public/` selama proses build.
+
+Langkah deploy:
+
+1. Impor repository ini ke Vercel.
+2. Gunakan branch `main` sebagai production branch.
+3. Biarkan pengaturan build memakai konfigurasi dari `vercel.json`.
+4. Klik **Deploy**.
+
+Tidak perlu menjalankan server Node.js di Vercel karena aplikasi berupa situs statis. `server.js` hanya digunakan untuk menjalankan aplikasi secara lokal.
 
 ## Panduan lengkap
 
