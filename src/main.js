@@ -15,35 +15,6 @@ const form = document.getElementById("inequality-form");
 const resultContent = document.getElementById("result-content");
 const resultHeading = document.getElementById("result-heading");
 
-const sidebar = document.getElementById("sidebar");
-const sidebarOverlay = document.getElementById("sidebar-overlay");
-const menuButton = document.getElementById("menu-button");
-
-function setSidebarOpen(open) {
-  sidebar?.classList.toggle("is-open", open);
-  document.body.classList.toggle("nav-open", open);
-  menuButton?.setAttribute("aria-expanded", String(open));
-  if (sidebarOverlay) sidebarOverlay.hidden = !open;
-}
-
-menuButton?.addEventListener("click", () => {
-  setSidebarOpen(!sidebar?.classList.contains("is-open"));
-});
-
-sidebarOverlay?.addEventListener("click", () => setSidebarOpen(false));
-
-document.querySelectorAll(".side-nav a").forEach((link) => {
-  link.addEventListener("click", () => {
-    document.querySelectorAll(".side-nav a").forEach((item) => item.classList.remove("is-active"));
-    link.classList.add("is-active");
-    setSidebarOpen(false);
-  });
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") setSidebarOpen(false);
-});
-
 function runSolver() {
   clearErrors();
   try {

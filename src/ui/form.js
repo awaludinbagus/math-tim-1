@@ -105,30 +105,10 @@ export function renderExampleButtons(examples, onSelect) {
     )
     .join("");
 
-  const buttons = [...container.querySelectorAll("[data-example-index]")];
-  buttons.forEach((button) => {
+  container.querySelectorAll("[data-example-index]").forEach((button) => {
     button.addEventListener("click", () => {
       const example = examples[Number(button.dataset.exampleIndex)];
       onSelect(example);
     });
-  });
-
-  const searchInput = document.getElementById("example-search");
-  const emptyState = document.getElementById("example-empty");
-  if (!searchInput) return;
-
-  searchInput.addEventListener("input", () => {
-    const query = searchInput.value.trim().toLowerCase();
-    let visibleCount = 0;
-
-    buttons.forEach((button, index) => {
-      const example = examples[index];
-      const searchable = `${example.expression} ${example.label}`.toLowerCase();
-      const visible = !query || searchable.includes(query);
-      button.hidden = !visible;
-      if (visible) visibleCount += 1;
-    });
-
-    if (emptyState) emptyState.hidden = visibleCount !== 0;
   });
 }
