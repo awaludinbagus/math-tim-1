@@ -1,0 +1,15 @@
+{
+  "name": "takarir-pertidaksamaan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Aplikasi interaktif penyelesaian pertidaksamaan linear dan nilai mutlak (Kasus B).",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
