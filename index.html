@@ -67,15 +67,24 @@
                 <div class="field-grid">
                   <label class="field">
                     <span>Koefisien <strong>a</strong></span>
-                    <input class="input-field" id="input-a" name="a" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 2" aria-describedby="input-help" />
+                    <div class="input-with-sign">
+                      <input class="input-field" id="input-a" name="a" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 2" aria-describedby="input-help" />
+                      <button class="sign-toggle" type="button" data-toggle-sign="input-a" aria-label="Tambah atau hapus tanda minus pada koefisien a" title="Tambah atau hapus tanda minus">±</button>
+                    </div>
                   </label>
                   <label class="field">
                     <span>Konstanta <strong>b</strong></span>
-                    <input class="input-field" id="input-b" name="b" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 1" aria-describedby="input-help" />
+                    <div class="input-with-sign">
+                      <input class="input-field" id="input-b" name="b" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 1" aria-describedby="input-help" />
+                      <button class="sign-toggle" type="button" data-toggle-sign="input-b" aria-label="Tambah atau hapus tanda minus pada koefisien b" title="Tambah atau hapus tanda minus">±</button>
+                    </div>
                   </label>
                   <label class="field">
                     <span>Nilai <strong>c</strong></span>
-                    <input class="input-field" id="input-c" name="c" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5" aria-describedby="input-help" />
+                    <div class="input-with-sign">
+                      <input class="input-field" id="input-c" name="c" type="text" inputmode="decimal" autocomplete="off" placeholder="mis. 5" aria-describedby="input-help" />
+                      <button class="sign-toggle" type="button" data-toggle-sign="input-c" aria-label="Tambah atau hapus tanda minus pada batas c" title="Tambah atau hapus tanda minus">±</button>
+                    </div>
                   </label>
                   <label class="field">
                     <span>Tanda</span>
@@ -88,7 +97,7 @@
                   </label>
                 </div>
 
-                <p class="input-help" id="input-help">Menerima bilangan bulat, desimal <strong>1,5</strong>, atau pecahan <strong>1/2</strong>.</p>
+                <p class="input-help" id="input-help">Bilangan bulat, desimal <strong>1,5</strong>, atau pecahan <strong>1/2</strong>. Untuk nilai negatif, tekan tombol <strong>±</strong>.</p>
                 <div class="form-error" id="form-error" role="alert" hidden></div>
 
                 <div class="form-actions">

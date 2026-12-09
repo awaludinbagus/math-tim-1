@@ -21,13 +21,16 @@ test("halaman memuat manifest, ikon, dan tema arsip", async () => {
   assert.match(html, /rel="manifest"/);
   assert.match(html, /apple-touch-icon/);
   assert.match(html, /src\/styles\/reverse-1999\.css/);
+  assert.match(html, /data-toggle-sign="input-a"/);
+  assert.match(html, /data-toggle-sign="input-b"/);
+  assert.match(html, /data-toggle-sign="input-c"/);
   assert.doesNotMatch(html, /src\/styles\/pixel\.css/);
   assert.match(html, /Manual/);
 });
 
 test("service worker menyimpan seluruh modul dan aset tema", async () => {
   const serviceWorker = await read("sw.js");
-  assert.match(serviceWorker, /takarir-archive-v1/);
+  assert.match(serviceWorker, /takarir-archive-v2/);
   assert.match(serviceWorker, /reverse-1999\.css/);
   assert.match(serviceWorker, /grain\.svg/);
   assert.match(serviceWorker, /src\/pwa\.js/);

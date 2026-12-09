@@ -367,6 +367,38 @@ main {
   color: var(--green-dark);
 }
 
+.input-with-sign {
+  display: flex;
+  min-width: 0;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.input-with-sign .input-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.sign-toggle {
+  display: inline-grid;
+  width: 43px;
+  min-height: 43px;
+  flex: 0 0 43px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  color: var(--green-dark);
+  background: var(--surface);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sign-toggle:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+
 .input-field {
   width: 100%;
   min-height: 43px;
