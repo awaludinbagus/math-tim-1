@@ -31,6 +31,8 @@ test("service worker menyimpan seluruh modul dan aset tema", async () => {
   assert.match(serviceWorker, /reverse-1999\.css/);
   assert.match(serviceWorker, /grain\.svg/);
   assert.match(serviceWorker, /src\/pwa\.js/);
+  assert.match(serviceWorker, /src\/utils\/escape-markup\.js/);
+  assert.doesNotMatch(serviceWorker, /src\/ui\/dom\.js/);
   assert.doesNotMatch(serviceWorker, /pixel\.css/);
   assert.match(serviceWorker, /addEventListener\("fetch"/);
 });

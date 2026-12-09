@@ -1,12 +1,13 @@
+import { escapeMarkup } from "../utils/escape-markup.js";
 import {
   chooseXDomain,
   chooseYDomain,
   createScale,
-  escapeXml,
   evaluateFunction,
   formatTick,
   numericContains,
   numericIntervalBounds,
+  renderEndpointCircle,
 } from "./plot-utils.js";
 
 /** Menggambar grafik fungsi dan garis y=c sebagai SVG responsif. */
@@ -51,14 +52,14 @@ export function renderGraph(result) {
     const value = xDomain[0] + index * xStep;
     const x = scaleX(value);
     parts.push(`<line x1="${x}" y1="${plotTop}" x2="${x}" y2="${plotBottom}" stroke="#e2e8f0" stroke-width="1"></line>`);
-    parts.push(`<text x="${x}" y="${plotBottom + 22}" text-anchor="middle" class="svg-tick">${escapeXml(formatTick(value))}</text>`);
+    parts.push(`<text x="${x}" y="${plotBottom + 22}" text-anchor="middle" class="svg-tick">${escapeMarkup(formatTick(value))}</text>`);
   }
 
   for (let index = 0; index <= 5; index += 1) {
     const value = yDomain[0] + index * yStep;
     const y = scaleY(value);
     parts.push(`<line x1="${plotLeft}" y1="${y}" x2="${plotRight}" y2="${y}" stroke="#e2e8f0" stroke-width="1"></line>`);
-    parts.push(`<text x="${plotLeft - 12}" y="${y + 4}" text-anchor="end" class="svg-tick">${escapeXml(formatTick(value))}</text>`);
+    parts.push(`<text x="${plotLeft - 12}" y="${y + 4}" text-anchor="end" class="svg-tick">${escapeMarkup(formatTick(value))}</text>`);
   }
 
   parts.push(`<g clip-path="url(#plot-clip)">`);
@@ -78,7 +79,7 @@ export function renderGraph(result) {
 
   const constantY = scaleY(input.c.toNumber());
   parts.push(`<line x1="${plotLeft}" y1="${constantY}" x2="${plotRight}" y2="${constantY}" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="7 6"></line>`);
-  parts.push(`<text x="${plotRight - 8}" y="${constantY - 8}" text-anchor="end" class="svg-line-label constant">y = ${escapeXml(input.c.toString())}</text>`);
+  parts.push(`<text x="${plotRight - 8}" y="${constantY - 8}" text-anchor="end" class="svg-line-label constant">y = ${escapeMarkup(input.c.toString())}</text>`);
 
   const samples = createSamples(input, xDomain);
   const fullPath = samples
@@ -147,14 +148,10 @@ function drawSolutionOnAxis(parts, solution, xDomain, scaleX, axisY) {
     parts.push(`<line x1="${x1}" y1="${axisY}" x2="${x2}" y2="${axisY}" stroke="#059669" stroke-width="5" stroke-linecap="round"${startArrow}${endArrow}></line>`);
 
     if (interval.lower !== null) {
-      parts.push(endpointCircle(x1, axisY, interval.lowerClosed));
+      parts.push(renderEndpointCircle(x1, axisY, interval.lowerClosed));
     }
     if (interval.upper !== null && (interval.lower === null || !interval.upper.equals(interval.lower))) {
-      parts.push(endpointCircle(x2, axisY, interval.upperClosed));
+      parts.push(renderEndpointCircle(x2, axisY, interval.upperClosed));
     }
   }
-}
-
-function endpointCircle(x, y, closed) {
-  return `<circle cx="${x}" cy="${y}" r="5.5" fill="${closed ? "#059669" : "#ffffff"}" stroke="#059669" stroke-width="2.5"></circle>`;
 }

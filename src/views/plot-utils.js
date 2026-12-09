@@ -96,13 +96,8 @@ export function numericIntervalBounds(interval, xDomain) {
   };
 }
 
-export function escapeXml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&apos;");
+export function renderEndpointCircle(x, y, closed, { radius = 5.5, strokeWidth = 2.5 } = {}) {
+  return `<circle cx="${x}" cy="${y}" r="${radius}" fill="${closed ? "#059669" : "#ffffff"}" stroke="#059669" stroke-width="${strokeWidth}"></circle>`;
 }
 
 export function formatTick(value) {
