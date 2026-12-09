@@ -1,6 +1,6 @@
 import { parseInequalityInput } from "../core/parser.js";
 import { formatFullInequality } from "../format/inequality.js";
-import { escapeHtml } from "./dom.js";
+import { escapeMarkup } from "../utils/escape-markup.js";
 
 export function getFormValues() {
   return {
@@ -59,7 +59,7 @@ export function updatePreview() {
   try {
     const input = parseInequalityInput(getFormValues());
     preview.classList.remove("is-invalid");
-    preview.innerHTML = `<span class="preview-label">Bentuk soal</span><strong>${escapeHtml(
+    preview.innerHTML = `<span class="preview-label">Bentuk soal</span><strong>${escapeMarkup(
       formatFullInequality(input.a, input.b, input.c, input.operator, input.mode),
     )}</strong>`;
   } catch {
@@ -98,8 +98,8 @@ export function renderExampleButtons(examples, onSelect) {
     .map(
       (example, index) => `
         <button class="example-button" type="button" data-example-index="${index}">
-          <span>${escapeHtml(example.expression)}</span>
-          <small>${escapeHtml(example.label)}</small>
+          <span>${escapeMarkup(example.expression)}</span>
+          <small>${escapeMarkup(example.label)}</small>
         </button>
       `,
     )

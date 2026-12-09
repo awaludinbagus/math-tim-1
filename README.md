@@ -101,11 +101,11 @@ Pengujian mencakup pecahan eksak, interval, seluruh kasus uji wajib, kasus khusu
 │   │   └── results.js         # Penggabungan seluruh hasil
 │   ├── ui/                    # Interaksi formulir
 │   │   ├── form.js
-│   │   ├── examples.js
-│   │   └── dom.js
+│   │   └── examples.js
+│   ├── utils/                 # Utilitas umum
+│   │   └── escape-markup.js   # Escape aman untuk HTML dan SVG
 │   └── styles/
 │       ├── main.css           # Tampilan dasar aplikasi
-│       ├── pixel.css          # Tema pixel alternatif
 │       └── reverse-1999.css   # Tema arsip editorial aktif
 └── tests/                     # Pengujian otomatis Node.js
 ```

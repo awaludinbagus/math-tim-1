@@ -1,10 +1,11 @@
 import { isEmpty, isReal } from "../core/intervals.js";
+import { escapeMarkup } from "../utils/escape-markup.js";
 import {
   chooseXDomain,
   createScale,
-  escapeXml,
   formatTick,
   numericIntervalBounds,
+  renderEndpointCircle,
 } from "./plot-utils.js";
 
 /** Menggambar garis bilangan dengan bulatan penuh/kosong dan arsiran hijau. */
@@ -34,7 +35,7 @@ export function renderNumberLine(result) {
     const value = xDomain[0] + index * step;
     const x = scaleX(value);
     parts.push(`<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="#94a3b8" stroke-width="1.5"></line>`);
-    parts.push(`<text x="${x}" y="${y + 28}" text-anchor="middle" class="svg-tick">${escapeXml(formatTick(value))}</text>`);
+    parts.push(`<text x="${x}" y="${y + 28}" text-anchor="middle" class="svg-tick">${escapeMarkup(formatTick(value))}</text>`);
   }
 
   parts.push(`<line x1="${left}" y1="${y}" x2="${right}" y2="${y}" stroke="#334155" stroke-width="2.5" marker-start="url(#number-arrow)" marker-end="url(#number-arrow)"></line>`);
@@ -51,12 +52,12 @@ export function renderNumberLine(result) {
       parts.push(`<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#059669" stroke-width="7" stroke-linecap="round"${startArrow}${endArrow}></line>`);
 
       if (interval.lower !== null) {
-        parts.push(endpointCircle(x1, y, interval.lowerClosed));
-        parts.push(`<text x="${x1}" y="${y - 20}" text-anchor="middle" class="svg-endpoint-label">${escapeXml(interval.lower.toString())}</text>`);
+        parts.push(renderEndpointCircle(x1, y, interval.lowerClosed, { radius: 7, strokeWidth: 3 }));
+        parts.push(`<text x="${x1}" y="${y - 20}" text-anchor="middle" class="svg-endpoint-label">${escapeMarkup(interval.lower.toString())}</text>`);
       }
       if (interval.upper !== null && (interval.lower === null || !interval.upper.equals(interval.lower))) {
-        parts.push(endpointCircle(x2, y, interval.upperClosed));
-        parts.push(`<text x="${x2}" y="${y - 20}" text-anchor="middle" class="svg-endpoint-label">${escapeXml(interval.upper.toString())}</text>`);
+        parts.push(renderEndpointCircle(x2, y, interval.upperClosed, { radius: 7, strokeWidth: 3 }));
+        parts.push(`<text x="${x2}" y="${y - 20}" text-anchor="middle" class="svg-endpoint-label">${escapeMarkup(interval.upper.toString())}</text>`);
       }
     }
   }
@@ -69,8 +70,4 @@ export function renderNumberLine(result) {
     <title>Garis bilangan himpunan penyelesaian</title>
     ${parts.join("\n")}
   </svg>`;
-}
-
-function endpointCircle(x, y, closed) {
-  return `<circle cx="${x}" cy="${y}" r="7" fill="${closed ? "#059669" : "#ffffff"}" stroke="#059669" stroke-width="3"></circle>`;
 }

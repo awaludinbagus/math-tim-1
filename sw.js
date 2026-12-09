@@ -18,7 +18,7 @@ const APP_SHELL = [
   "./src/core/solver.js",
   "./src/format/inequality.js",
   "./src/format/solution-set.js",
-  "./src/ui/dom.js",
+  "./src/utils/escape-markup.js",
   "./src/ui/examples.js",
   "./src/ui/form.js",
   "./src/views/plot-utils.js",

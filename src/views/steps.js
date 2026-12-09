@@ -1,4 +1,4 @@
-import { escapeHtml } from "../ui/dom.js";
+import { escapeMarkup } from "../utils/escape-markup.js";
 import { formatSolutionSet } from "../format/solution-set.js";
 
 /** Menampilkan langkah linear atau dua kasus nilai mutlak. */
@@ -16,12 +16,12 @@ export function renderSteps(result) {
           <div class="case-card-header">
             <span class="case-number">${index + 1}</span>
             <div>
-              <h4>${escapeHtml(caseItem.label)}</h4>
-              <p>${escapeHtml(caseItem.description)}</p>
+              <h4>${escapeMarkup(caseItem.label)}</h4>
+              <p>${escapeMarkup(caseItem.description)}</p>
             </div>
           </div>
-          <div class="case-expression">${escapeHtml(caseItem.expression)}</div>
-          <div class="case-solution">HP ${index + 1} = <strong>${escapeHtml(formatSolutionSet(caseItem.solution))}</strong></div>
+          <div class="case-expression">${escapeMarkup(caseItem.expression)}</div>
+          <div class="case-solution">HP ${index + 1} = <strong>${escapeMarkup(formatSolutionSet(caseItem.solution))}</strong></div>
           <ol class="step-flow nested">${caseItem.steps.map(renderStep).join("")}</ol>
         </article>
       `,
@@ -40,11 +40,11 @@ function renderStep(step, index = 0) {
     <li class="step-item${step.tone ? ` tone-${step.tone}` : ""}">
       <span class="step-marker">${index + 1}</span>
       <div class="step-content">
-        <h4>${escapeHtml(step.title)}</h4>
+        <h4>${escapeMarkup(step.title)}</h4>
         <div class="step-lines">
-          ${step.lines.map((line) => `<div class="step-line">${escapeHtml(line)}</div>`).join("")}
+          ${step.lines.map((line) => `<div class="step-line">${escapeMarkup(line)}</div>`).join("")}
         </div>
-        ${step.note ? `<p class="step-note">${escapeHtml(step.note)}</p>` : ""}
+        ${step.note ? `<p class="step-note">${escapeMarkup(step.note)}</p>` : ""}
       </div>
     </li>
   `;
