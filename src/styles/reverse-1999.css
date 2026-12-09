@@ -363,6 +363,19 @@ h4,
   color: var(--gold-bright);
 }
 
+.sign-toggle {
+  border: 1px solid rgba(195, 169, 107, 0.48);
+  color: var(--gold-bright);
+  background: rgba(10, 12, 8, 0.72);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.28);
+}
+
+.sign-toggle:hover {
+  border-color: var(--gold-bright);
+  color: #171a13;
+  background: var(--gold-bright);
+}
+
 .input-field {
   border: 1px solid rgba(195, 169, 107, 0.38);
   color: var(--parchment);

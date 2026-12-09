@@ -79,7 +79,7 @@ lalu buka alamat yang sama.
 | Desimal koma | `1,5` | 3/2 |
 | Pecahan | `1/2` | 1/2 |
 
-Input tidak valid, kosong, atau memiliki penyebut nol akan menampilkan pesan kesalahan.
+Input tidak valid, kosong, atau memiliki penyebut nol akan menampilkan pesan kesalahan. Pada HP yang keyboard angkanya tidak menampilkan tanda minus, tekan tombol **±** di samping kolom `a`, `b`, atau `c` untuk menambah/menghapus tanda negatif.
 
 ## 4. Daftar fitur dan pemetaan ketentuan
 

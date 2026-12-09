@@ -1,4 +1,4 @@
-const CACHE_NAME = "takarir-archive-v1";
+const CACHE_NAME = "takarir-archive-v2";
 const INDEX_URL = new URL("./index.html", self.location.href).href;
 
 const APP_SHELL = [

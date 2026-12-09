@@ -2,6 +2,14 @@ import { parseInequalityInput } from "../core/parser.js";
 import { formatFullInequality } from "../format/inequality.js";
 import { escapeMarkup } from "../utils/escape-markup.js";
 
+export function toggleNumericSign(value) {
+  const trimmed = String(value ?? "").trim();
+  if (!trimmed) return "-";
+  if (trimmed.startsWith("-")) return trimmed.slice(1);
+  if (trimmed.startsWith("+")) return `-${trimmed.slice(1)}`;
+  return `-${trimmed}`;
+}
+
 export function getFormValues() {
   return {
     mode: document.querySelector('.mode-button[aria-selected="true"]')?.dataset.mode ?? "linear",

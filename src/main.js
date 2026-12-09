@@ -9,6 +9,7 @@ import {
   setFormValues,
   setMode,
   showError,
+  toggleNumericSign,
   updatePreview,
 } from "./ui/form.js";
 
@@ -38,6 +39,16 @@ form.addEventListener("submit", (event) => {
 form.addEventListener("input", () => {
   clearErrors();
   updatePreview();
+});
+
+document.querySelectorAll("[data-toggle-sign]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.toggleSign);
+    if (!input) return;
+    input.value = toggleNumericSign(input.value);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.focus();
+  });
 });
 
 document.getElementById("input-operator").addEventListener("change", runSolver);
