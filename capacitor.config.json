@@ -1,0 +1,13 @@
+{
+  "appId": "com.awaludinbagus.takarir",
+  "appName": "Takarir",
+  "webDir": "dist",
+  "backgroundColor": "#171a13",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  }
+}

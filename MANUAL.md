@@ -12,7 +12,7 @@ Takarir membantu pengguna memahami penyelesaian pertidaksamaan linear dan pertid
 
 ### Kebutuhan
 
-- Node.js versi 18 atau lebih baru untuk cara utama.
+- Node.js versi 22 atau lebih baru untuk build APK/EXE dan menjalankan server utama.
 - Browser modern yang mendukung ES Modules dan SVG.
 - Tidak memerlukan koneksi internet setelah aplikasi dan Node.js tersedia.
 
@@ -41,6 +41,24 @@ lalu buka alamat yang sama.
 - Pastikan HP dan komputer terhubung ke Wi-Fi yang sama.
 - Jalankan `npm start`, lalu buka alamat LAN yang tercetak, misalnya `http://192.168.1.10:4173`.
 - Untuk memasang aplikasi ke home screen dan membukanya offline, gunakan URL HTTPS dari Vercel. Service worker tidak aktif pada alamat LAN HTTP biasa.
+
+### Menginstal APK Android
+
+1. Siapkan Node.js 22+, JDK 21, dan Android SDK 36.
+2. Jalankan `npm install` lalu `npm run apk:build`.
+3. Buka `release/Takarir-debug.apk` di perangkat Android.
+4. Izinkan instalasi dari sumber tidak dikenal jika diminta.
+
+APK debug digunakan untuk pemasangan langsung dan pengujian. Untuk distribusi publik, buat APK rilis bertanda tangan melalui Android Studio dengan perintah `npm run apk:open`.
+
+### Menginstal EXE Windows
+
+1. Jalankan `npm install`.
+2. Jalankan `npm run desktop:build`.
+3. Buka `release/Takarir-Setup-1.0.0-x64.exe`.
+4. Ikuti instalator Windows.
+
+Aplikasi EXE berjalan secara offline dan hanya membuka server internal pada `127.0.0.1`. Build ini belum ditandatangani secara digital, sehingga Windows SmartScreen dapat menampilkan peringatan.
 
 ## 3. Cara menggunakan
 

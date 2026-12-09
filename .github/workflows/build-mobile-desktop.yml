@@ -1,0 +1,96 @@
+name: Build APK & EXE
+
+on:
+  pull_request:
+    paths:
+      - "src/**"
+      - "android/**"
+      - "desktop/**"
+      - "server/**"
+      - "scripts/build-*.mjs"
+      - "index.html"
+      - "manifest.webmanifest"
+      - "sw.js"
+      - "MANUAL.md"
+      - "package.json"
+      - "package-lock.json"
+      - "capacitor.config.json"
+      - "electron-builder.yml"
+      - ".github/workflows/build-mobile-desktop.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-mobile-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test aplikasi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  android:
+    name: Build APK Android
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Pasang paket Android SDK
+        shell: bash
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDK_MANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDK_MANAGER" ]; then
+            SDK_MANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager | sort | tail -1)"
+          fi
+          test -n "$SDK_MANAGER"
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          yes | "$SDK_MANAGER" --licenses > /dev/null || true
+          "$SDK_MANAGER" "platforms;android-36" "build-tools;36.0.0"
+      - run: npm ci
+      - run: npm run apk:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Takarir-APK
+          path: release/Takarir-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  windows:
+    name: Build EXE Windows
+    runs-on: windows-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run desktop:smoke
+      - run: npm run desktop:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Takarir-EXE
+          path: release/Takarir-Setup-1.0.0-x64.exe
+          if-no-files-found: error
+          retention-days: 14
