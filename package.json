@@ -12,6 +12,7 @@
     "generate:icons": "node scripts/generate-icons.mjs",
     "build:web": "node scripts/build-web.mjs",
     "desktop": "electron .",
+    "desktop:smoke": "electron . --smoke-test",
     "desktop:build": "electron-builder --win nsis --x64",
     "apk:init": "cap add android",
     "apk:sync": "npm run build:web && cap sync android",

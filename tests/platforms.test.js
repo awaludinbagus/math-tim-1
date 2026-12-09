@@ -23,6 +23,7 @@ test("konfigurasi Capacitor dan proyek Android tersedia", async () => {
 test("konfigurasi Electron mengarah ke entry point desktop", async () => {
   const packageJson = JSON.parse(await read("package.json"));
   assert.equal(packageJson.main, "desktop/main.mjs");
+  assert.equal(packageJson.scripts["desktop:smoke"], "electron . --smoke-test");
   assert.equal(packageJson.scripts["desktop:build"], "electron-builder --win nsis --x64");
   assert.equal(packageJson.scripts["apk:build"], "node scripts/build-apk.mjs");
 

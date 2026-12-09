@@ -6,6 +6,7 @@ import { startAppServer } from "../server/app-server.js";
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const iconPath = path.join(rootDirectory, "src", "assets", "icon-512.png");
 const isDevelopment = !app.isPackaged;
+const isSmokeTest = process.argv.includes("--smoke-test");
 
 let mainWindow = null;
 let appServer = null;
@@ -32,6 +33,16 @@ if (!app.requestSingleInstanceLock()) {
     try {
       startupPromise ??= startAppServer({ rootDirectory, host: "127.0.0.1", port: 0 });
       appServer = await startupPromise;
+      if (isSmokeTest) {
+        const response = await fetch(appServer.url);
+        const html = await response.text();
+        if (!response.ok || !html.includes("Takarir")) {
+          throw new Error("Smoke test desktop gagal memuat halaman Takarir.");
+        }
+        console.log("Smoke test desktop lulus.");
+        app.quit();
+        return;
+      }
       createWindow();
     } catch (error) {
       dialog.showErrorBox(

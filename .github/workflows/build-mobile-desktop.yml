@@ -86,6 +86,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run desktop:smoke
       - run: npm run desktop:build
       - uses: actions/upload-artifact@v4
         with:
