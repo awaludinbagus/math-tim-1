@@ -1,0 +1,32 @@
+appId: com.awaludinbagus.takarir
+productName: Takarir
+asar: true
+
+directories:
+  output: release
+
+files:
+  - desktop/**/*
+  - server/**/*
+  - index.html
+  - manifest.webmanifest
+  - sw.js
+  - src/**/*
+  - MANUAL.md
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: src/assets/icon-512.png
+  artifactName: Takarir-Setup-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Takarir

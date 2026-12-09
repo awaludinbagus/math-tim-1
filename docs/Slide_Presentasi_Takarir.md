@@ -13,7 +13,7 @@ Kasus B: Pertidaksamaan dan Harga Mutlak
 Aplikasi Penyelesaian Pertidaksamaan Linear dan Nilai Mutlak
 
 - Kasus B: Pertidaksamaan dan Harga Mutlak
-- Slide Presentasi · 08 December 2026
+- Slide Presentasi · 09 December 2026
 - Kelompok: [isi nama kelompok]
 
 ---
@@ -128,8 +128,9 @@ Aplikasi Penyelesaian Pertidaksamaan Linear dan Nilai Mutlak
 - ui/ — formulir, contoh cepat, dan validasi.
 - styles/ — tema dasar dan tema arsip editorial.
 - pwa.js + sw.js — instalasi dan dukungan offline.
+- desktop/ + android/ — aplikasi EXE dan APK.
 
-> Catatan presenter: JavaScript murni tanpa pustaka pihak ketiga untuk perhitungan.
+> Catatan presenter: JavaScript murni tanpa pustaka pihak ketiga untuk perhitungan inti.
 
 
 ---
@@ -191,7 +192,7 @@ Mockup: panel input di kiri, kartu HP dan grafik di kanan, serta penjelasan fitu
 | \|x + 1\| < −2 | Tidak ada solusi | ∅ | Lulus |
 | \|x + 1\| ≥ −2 | Semua real | ℝ | Lulus |
 
-> Catatan presenter: 36 pengujian otomatis lulus, termasuk pemeriksaan silang untuk banyak kombinasi input.
+> Catatan presenter: 40 pengujian otomatis lulus, termasuk pemeriksaan silang dan konfigurasi APK/EXE.
 
 
 ---
@@ -218,6 +219,6 @@ Mockup: panel input di kiri, kartu HP dan grafik di kanan, serta penjelasan fitu
 - Demo: buka contoh |2x + 1| ≥ 5.
 - Ubah koefisien dan tanda untuk melihat hasil berubah.
 - Tunjukkan langkah dua kasus serta grafik dan garis bilangan.
-- Jalankan npm test untuk melihat 36 pengujian lulus.
+- Jalankan npm test untuk melihat 40 pengujian lulus.
 
 > Catatan presenter: Statemen penggunaan AI: pengembangan dibantu Arena.ai Agent Mode; seluruh anggota tetap bertanggung jawab memahami dan menjelaskan aplikasi.

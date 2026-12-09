@@ -169,9 +169,10 @@ SLIDES = [
                 "ui/ — formulir, contoh cepat, dan validasi.",
                 "styles/ — tema dasar dan tema arsip editorial.",
                 "pwa.js + sw.js — instalasi dan dukungan offline.",
+                "desktop/ + android/ — aplikasi EXE dan APK.",
             ],
         },
-        "note": "JavaScript murni tanpa pustaka pihak ketiga untuk perhitungan.",
+        "note": "JavaScript murni tanpa pustaka pihak ketiga untuk perhitungan inti.",
     },
     {
         "type": "bullets",
@@ -219,7 +220,7 @@ SLIDES = [
             ["|x + 1| < −2", "Tidak ada solusi", "∅", "Lulus"],
             ["|x + 1| ≥ −2", "Semua real", "ℝ", "Lulus"],
         ],
-        "note": "36 pengujian otomatis lulus, termasuk pemeriksaan silang untuk banyak kombinasi input.",
+        "note": "40 pengujian otomatis lulus, termasuk pemeriksaan silang dan konfigurasi APK/EXE.",
     },
     {
         "type": "bullets",
@@ -242,7 +243,7 @@ SLIDES = [
             "Demo: buka contoh |2x + 1| ≥ 5.",
             "Ubah koefisien dan tanda untuk melihat hasil berubah.",
             "Tunjukkan langkah dua kasus serta grafik dan garis bilangan.",
-            "Jalankan npm test untuk melihat 36 pengujian lulus.",
+            "Jalankan npm test untuk melihat 40 pengujian lulus.",
         ],
         "note": "Statemen penggunaan AI: pengembangan dibantu Arena.ai Agent Mode; seluruh anggota tetap bertanggung jawab memahami dan menjelaskan aplikasi.",
     },
@@ -258,9 +259,10 @@ MANUAL_SECTIONS = [
         "Ruang lingkup mengikuti Kasus B: input ax + b operator c, input |ax + b| operator c, tanda <, ≤, >, ≥, dua kasus nilai mutlak, tiga bentuk hasil, serta penanganan himpunan kosong dan seluruh bilangan real.",
     ]),
     ("3. Kebutuhan sistem", [
-        "Node.js versi 18 atau lebih baru untuk menjalankan server lokal.",
+        "Node.js versi 22 atau lebih baru untuk server lokal serta build APK/EXE.",
         "Browser modern yang mendukung ES Modules, SVG, dan CSS Grid.",
-        "Tidak memerlukan koneksi internet setelah aplikasi dan Node.js tersedia.",
+        "Build APK memerlukan JDK 21, Android SDK 36, dan Android Studio.",
+        "Build EXE menggunakan Electron dan electron-builder; tidak memerlukan koneksi internet saat aplikasi dijalankan.",
         "Untuk fitur PWA dan offline penuh, gunakan HTTPS atau localhost.",
     ]),
     ("4. Instalasi dan menjalankan", [
@@ -269,6 +271,8 @@ MANUAL_SECTIONS = [
         "Jangan membuka index.html langsung melalui file:// karena browser membatasi pemuatan ES Modules.",
         "Untuk membuka dari HP, hubungkan HP dan komputer ke Wi-Fi yang sama, lalu buka alamat LAN yang dicetak oleh server, misalnya http://192.168.1.10:4173.",
         "Untuk memasang di home screen dan membuka offline, deploy ke Vercel, buka URL HTTPS, lalu pilih Add to Home Screen.",
+        "Build APK: jalankan npm install lalu npm run apk:build. Hasilnya adalah release/Takarir-debug.apk yang dapat dipasang langsung di Android.",
+        "Build EXE: jalankan npm install lalu npm run desktop:build. Hasilnya adalah release/Takarir-Setup-1.0.0-x64.exe untuk Windows.",
     ]),
     ("5. Panduan penggunaan", [
         "Pilih jenis pertidaksamaan: Linear atau Nilai mutlak.",
@@ -304,6 +308,8 @@ MANUAL_SECTIONS = [
         "ui/: Formulir, contoh cepat, validasi, dan utilitas DOM.",
         "styles/: Tema dasar dan tema arsip editorial Reverse:1999-inspired.",
         "pwa.js dan sw.js: Registrasi service worker, manifest, ikon, dan cache offline.",
+        "desktop/ dan server/: Proses Electron serta server lokal internal untuk aplikasi Windows.",
+        "android/ dan capacitor.config.json: Proyek native Android yang memuat aset web.",
     ]),
     ("9. Alur perhitungan", [
         "Formulir mengirim mode, a, b, c, dan operator kepada solver.",
@@ -314,7 +320,7 @@ MANUAL_SECTIONS = [
     ]),
     ("10. Kasus uji", []),
     ("11. Hasil pengujian otomatis", [
-        "Perintah npm test menjalankan 36 pengujian.",
+        "Perintah npm test menjalankan 40 pengujian.",
         "Pengujian mencakup pecahan eksak, parser, interval, seluruh kasus uji wajib, kasus khusus, pembentukan SVG, PWA, dan tema.",
         "Pengujian silang membandingkan hasil himpunan penyelesaian dengan evaluasi langsung untuk berbagai kombinasi a, b, c, operator, dan nilai x.",
     ]),
@@ -323,6 +329,8 @@ MANUAL_SECTIONS = [
         "Grafik adalah visualisasi numerik, sedangkan notasi HP tetap dihitung secara eksak.",
         "Domain grafik ditentukan otomatis di sekitar titik penting dan batas penyelesaian.",
         "Service worker tidak aktif pada alamat LAN HTTP biasa; gunakan HTTPS atau localhost.",
+        "APK yang dibangun oleh skrip adalah versi debug; distribusi publik memerlukan APK rilis bertanda tangan.",
+        "EXE belum ditandatangani secara digital, sehingga Windows SmartScreen dapat menampilkan peringatan.",
     ]),
     ("13. Statemen penggunaan AI", [
         "Aplikasi ini dikembangkan dengan bantuan Arena.ai Agent Mode untuk membaca dan merangkum ketentuan Kasus B, merancang arsitektur modul, menulis kode perhitungan dan antarmuka, menyusun pengujian, serta membantu dokumentasi.",

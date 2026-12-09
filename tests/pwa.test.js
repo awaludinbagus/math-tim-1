@@ -43,6 +43,8 @@ test("konfigurasi Vercel dan registrasi PWA lengkap", async () => {
   const pwa = await read("src/pwa.js");
   assert.match(pwa, /serviceWorker\.register/);
   assert.match(pwa, /isSecureContext/);
+  assert.match(pwa, /isBundledApp/);
+  assert.match(pwa, /isNativePlatform/);
 });
 
 test("tema Reverse:1999 memiliki palet dan tekstur khas", async () => {

@@ -1,6 +1,6 @@
 # Takarir — Aplikasi Pertidaksamaan dan Nilai Mutlak
 
-Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibuat dengan JavaScript murni (ES Modules), tanpa pustaka pihak ketiga, sehingga dapat dijalankan secara offline setelah Node.js tersedia.
+Aplikasi web interaktif untuk **Kasus B: Pertidaksamaan dan Harga Mutlak**. Dibuat dengan JavaScript murni (ES Modules), tanpa pustaka pihak ketiga pada kode inti. Aplikasi tersedia sebagai web/PWA, aplikasi Android (APK), dan aplikasi desktop Windows (EXE).
 
 ## Fitur
 
@@ -28,7 +28,7 @@ npm start
 
 Lalu buka <http://localhost:4173>.
 
-Tidak perlu menjalankan `npm install` karena aplikasi tidak memiliki dependensi.
+Versi web tidak memerlukan `npm install`. Jalankan `npm install` terlebih dahulu jika ingin membangun paket APK/EXE atau menjalankan aplikasi desktop melalui Electron.
 
 ### Cara alternatif tanpa Node.js
 
@@ -58,6 +58,57 @@ Aplikasi tetap dapat digunakan melalui alamat LAN HTTP. Namun, service worker da
 3. Pilih **Tambahkan ke Layar Utama** / **Add to Home Screen**.
 4. Setelah pertama kali dibuka, aset aplikasi akan disimpan dan dapat dibuka kembali secara offline.
 
+### Versi desktop Windows (EXE)
+
+Aplikasi desktop memakai Electron dan menjalankan server lokal internal pada `127.0.0.1`, sehingga tidak memerlukan koneksi internet.
+
+```bash
+npm install
+npm run desktop        # menjalankan versi desktop saat pengembangan
+npm run desktop:build  # membangun installer Windows
+```
+
+Hasil build berada di:
+
+```text
+release/Takarir-Setup-1.0.0-x64.exe
+```
+
+Klik dua kali berkas EXE lalu ikuti instalator. Build ini belum ditandatangani secara digital (*unsigned*), sehingga Windows SmartScreen dapat menampilkan peringatan.
+
+### Versi Android (APK)
+
+Proyek Android menggunakan Capacitor. Persiapkan:
+
+- Node.js 22 atau lebih baru;
+- JDK 21;
+- Android SDK 36 dan Android Studio.
+
+Build APK debug yang dapat dipasang langsung:
+
+```bash
+npm install
+npm run apk:build
+```
+
+Hasil build disalin ke:
+
+```text
+release/Takarir-debug.apk
+```
+
+Salin APK ke perangkat Android lalu buka berkas tersebut. Izinkan instalasi dari sumber tidak dikenal jika diminta. Untuk membuka proyek di Android Studio atau membuat APK rilis bertanda tangan:
+
+```bash
+npm run apk:open
+```
+
+Gunakan **Build → Generate Signed Bundle / APK** pada Android Studio untuk membuat versi rilis yang siap didistribusikan.
+
+### Build otomatis melalui GitHub Actions
+
+Workflow `.github/workflows/build-mobile-desktop.yml` menjalankan pengujian lalu membangun APK dan EXE pada setiap pull request yang mengubah kode aplikasi. Setelah workflow selesai, unduh artefak **Takarir-APK** atau **Takarir-EXE** dari halaman **Actions** atau tab **Files changed** pada pull request. Artefak disimpan selama 14 hari.
+
 ### Menjalankan pengujian
 
 ```bash
@@ -73,10 +124,19 @@ Pengujian mencakup pecahan eksak, interval, seluruh kasus uji wajib, kasus khusu
 ├── index.html                 # Kerangka halaman
 ├── manifest.webmanifest       # Metadata PWA
 ├── sw.js                      # Cache dan dukungan offline
-├── package.json               # Perintah start, test, dan ikon
+├── package.json               # Perintah web, test, APK, dan EXE
+├── capacitor.config.json      # Konfigurasi aplikasi Android
+├── electron-builder.yml       # Konfigurasi installer Windows
 ├── server.js                  # Server lokal + informasi alamat LAN
+├── server/
+│   └── app-server.js          # Server statis yang dipakai web dan Electron
+├── desktop/
+│   └── main.mjs               # Proses utama aplikasi Electron
+├── android/                   # Proyek native Android (Capacitor)
 ├── scripts/
-│   └── generate-icons.mjs     # Generator ikon PNG tanpa dependensi
+│   ├── generate-icons.mjs     # Generator ikon web, launcher, dan splash
+│   ├── build-web.mjs          # Menyalin aset web ke dist/
+│   └── build-apk.mjs          # Build APK debug dan menyalinnya ke release/
 ├── src/
 │   ├── main.js                # Inisialisasi dan penghubung event
 │   ├── pwa.js                 # Registrasi service worker

@@ -2,7 +2,7 @@
 
 **Matematika Dasar (RL118)**  
 Kasus B: Pertidaksamaan dan Harga Mutlak  
-Tanggal: 08 December 2026
+Tanggal: 09 December 2026
 
 
 ## 1. Ringkasan aplikasi
@@ -21,11 +21,13 @@ Ruang lingkup mengikuti Kasus B: input ax + b operator c, input |ax + b| operato
 
 ## 3. Kebutuhan sistem
 
-Node.js versi 18 atau lebih baru untuk menjalankan server lokal.
+Node.js versi 22 atau lebih baru untuk server lokal serta build APK/EXE.
 
 Browser modern yang mendukung ES Modules, SVG, dan CSS Grid.
 
-Tidak memerlukan koneksi internet setelah aplikasi dan Node.js tersedia.
+Build APK memerlukan JDK 21, Android SDK 36, dan Android Studio.
+
+Build EXE menggunakan Electron dan electron-builder; tidak memerlukan koneksi internet saat aplikasi dijalankan.
 
 Untuk fitur PWA dan offline penuh, gunakan HTTPS atau localhost.
 
@@ -41,6 +43,10 @@ Jangan membuka index.html langsung melalui file:// karena browser membatasi pemu
 Untuk membuka dari HP, hubungkan HP dan komputer ke Wi-Fi yang sama, lalu buka alamat LAN yang dicetak oleh server, misalnya http://192.168.1.10:4173.
 
 Untuk memasang di home screen dan membuka offline, deploy ke Vercel, buka URL HTTPS, lalu pilih Add to Home Screen.
+
+Build APK: jalankan npm install lalu npm run apk:build. Hasilnya adalah release/Takarir-debug.apk yang dapat dipasang langsung di Android.
+
+Build EXE: jalankan npm install lalu npm run desktop:build. Hasilnya adalah release/Takarir-Setup-1.0.0-x64.exe untuk Windows.
 
 
 ## 5. Panduan penggunaan
@@ -108,6 +114,10 @@ styles/: Tema dasar dan tema arsip editorial Reverse:1999-inspired.
 
 pwa.js dan sw.js: Registrasi service worker, manifest, ikon, dan cache offline.
 
+desktop/ dan server/: Proses Electron serta server lokal internal untuk aplikasi Windows.
+
+android/ dan capacitor.config.json: Proyek native Android yang memuat aset web.
+
 
 ## 9. Alur perhitungan
 
@@ -139,7 +149,7 @@ Hasil ditampilkan kembali kepada pengguna tanpa memuat ulang halaman.
 
 ## 11. Hasil pengujian otomatis
 
-Perintah npm test menjalankan 36 pengujian.
+Perintah npm test menjalankan 40 pengujian.
 
 Pengujian mencakup pecahan eksak, parser, interval, seluruh kasus uji wajib, kasus khusus, pembentukan SVG, PWA, dan tema.
 
@@ -155,6 +165,10 @@ Grafik adalah visualisasi numerik, sedangkan notasi HP tetap dihitung secara eks
 Domain grafik ditentukan otomatis di sekitar titik penting dan batas penyelesaian.
 
 Service worker tidak aktif pada alamat LAN HTTP biasa; gunakan HTTPS atau localhost.
+
+APK yang dibangun oleh skrip adalah versi debug; distribusi publik memerlukan APK rilis bertanda tangan.
+
+EXE belum ditandatangani secara digital, sehingga Windows SmartScreen dapat menampilkan peringatan.
 
 
 ## 13. Statemen penggunaan AI

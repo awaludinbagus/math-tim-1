@@ -1,4 +1,17 @@
 node_modules/
+dist/
+release/
+coverage/
 .DS_Store
 *.log
-coverage/
+
+# Android / Gradle
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+
+# Kredensial penandatanganan rilis
+*.jks
+*.keystore
