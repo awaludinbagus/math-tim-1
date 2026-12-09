@@ -45,6 +45,11 @@ if (!app.requestSingleInstanceLock()) {
       }
       createWindow();
     } catch (error) {
+      if (isSmokeTest) {
+        console.error(error);
+        app.exit(1);
+        return;
+      }
       dialog.showErrorBox(
         "Takarir tidak dapat dimulai",
         error instanceof Error ? error.message : String(error),
