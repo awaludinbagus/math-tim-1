@@ -8,7 +8,19 @@ Mata kuliah Matematika Dasar (RL118)
 
 Takarir membantu pengguna memahami penyelesaian pertidaksamaan linear dan pertidaksamaan nilai mutlak. Aplikasi tidak hanya menampilkan jawaban akhir, tetapi juga langkah perhitungan, himpunan penyelesaian (HP), grafik fungsi, dan garis bilangan.
 
-## 2. Cara menjalankan
+## 2. Cara mengakses dan menjalankan
+
+### Mengakses melalui Vercel
+
+Aplikasi dapat langsung digunakan secara online tanpa mengunduh berkas atau memasang Node.js:
+
+1. Pastikan perangkat terhubung ke internet, lalu buka [https://math-tim-1.vercel.app/](https://math-tim-1.vercel.app/) menggunakan browser modern.
+2. Setelah halaman Takarir terbuka, pilih jenis pertidaksamaan, isi nilai yang diperlukan, lalu klik **Selesaikan**. Lihat panduan penggunaan pada bagian 3 untuk penjelasan fitur dan format input.
+3. Di HP, buka tautan yang sama melalui browser. Jika ingin akses cepat, gunakan menu browser **Tambahkan ke layar utama** atau **Install app** (nama menu dapat berbeda menurut perangkat dan browser).
+
+Situs menggunakan HTTPS dan dapat menyimpan berkas aplikasi di perangkat melalui service worker. Setelah aplikasi berhasil dimuat dan tersimpan, beberapa fitur dapat tetap dibuka saat offline; untuk pertama kali membuka situs atau memperbarui aplikasi, koneksi internet diperlukan.
+
+### Menjalankan secara lokal
 
 ### Kebutuhan
 
